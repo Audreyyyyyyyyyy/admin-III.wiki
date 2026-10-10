@@ -86,77 +86,72 @@ Our group number is 19, so we used these values from the lab:
 
 ### 3.1 Connecting to the school Proxmox
 
-1. Open `https://hyp-01.lab.ephec-ti.be` (link given in the lab PDF) [1].
+1. Open `https://hyp-01.lab.ephec-ti.be` (link given in the lab PDF).
 2. Log in with `stu19` and the password. Choose the realm **Proxmox VE authentication server**.
 3. Change the default password right away.
 4. Open the **Hardware** tab of the firewall VM and of the hypervisor VM, and write down the MAC address of each network card with its network (stuWan, stuMgm, stuVmNet).
 
-<!-- TODO: add screenshot of the Hardware tab (MAC addresses) -->
+
 
 **Check:** we see exactly three VMs (one firewall and two hypervisors).
 
-**Common errors and fixes**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| Login failed | Wrong realm | Select **Proxmox VE authentication server** |
-| More than three VMs, or none | Wrong user | Log in with our own `stu19` account |
+**Possible problems:**
+
+- If the login fails, the realm is probably wrong. We have to select **Proxmox VE authentication server**.
+- If we see more than three VMs, or none, we are probably not logged in with our own account. We have to use `stu19`.
 
 ### 3.2 Installing pfSense
 
-1. Start the firewall VM (`fwns1901`) and open the **Console** tab.
+1. Start the firewall VM and open the **Console** tab.
 2. Start the installation of **pfSense CE** and follow the installer until the end.
 3. Choose as WAN the interface connected to **stuWan** (check the MAC address from step 3.1).
 4. Reboot. The pfSense configuration menu appears.
 
 ### 3.3 Assigning the interfaces and the IP addresses
 
-**Goal:** tell pfSense which network card does what, and give a static IP to the WAN and the LAN. **We do not enable DHCP on these two interfaces**, because they are shared with other groups [1].
+**Goal:** tell pfSense which network card does what, and give a static IP to the WAN and the LAN. **We do not enable DHCP on these two interfaces**, because they are shared with other groups.
 
 **Assignment:** `vtnet0` is the **WAN**, `vtnet1` is the **LAN** (it is actually the management network) and `vtnet2` is **OPT1** (VM network).
 
 **WAN IP (menu option 2, interface 1):**
 
-1. "Configure IPv4 address WAN interface via DHCP?": **n**.
+1. For the IPv4 address of the WAN, we answered **n** when pfSense asked if we wanted to use DHCP.
 2. IPv4 address: `172.31.90.19/24`.
-3. Upstream gateway: `172.31.90.254` (without `/24`).
-4. "Set this gateway as the default gateway?": **y**.
-5. IPv6 via DHCP6: **n**, and leave the IPv6 address empty.
-
+3. Upstream gateway: `172.31.90.254`.
+4. We answered **y** when pfSense asked if this gateway should be the default gateway.
+5. For IPv6, we answered **n** to DHCP6 and we left the IPv6 address empty.
 
 <img width="622" height="355" alt="image" src="https://github.com/user-attachments/assets/0679ae17-f854-4aa1-b3d5-965dc572a532" />
 
 *Figure 2: Configuration of the WAN interface in the pfSense console.*
-**What to look at:** the address `172.31.90.19/24` was accepted. The first gateway we typed (`172.31.90.254/24`) was refused with "not an IPv4 IP address!". We typed it again without the mask and it worked (see section 5).
+**What to look at:** the address `172.31.90.19/24` was accepted. The first gateway we typed (`172.31.90.254/24`) was refused with "not an IPv4 IP address!". We typed it again without the mask and it worked.
 
 **LAN IP (menu option 2, interface 2):** same procedure, with the address `172.31.80.219/24`, no gateway, no IPv6, and **no DHCP server**.
 
 
 <img width="612" height="347" alt="Screenshot 2026-10-08 085748" src="https://github.com/user-attachments/assets/04f836c8-23e7-40f6-b832-0cf5e6c6c3b6" />
 
-*Figure 3: pfSense console menu after the configuration.*
-**What to look at:** WAN is `vtnet0` with `172.31.90.19/24`, LAN is `vtnet1` with `172.31.80.219/24`, and OPT1 (`vtnet2`) has no IP, as planned. The text at the top gives the web address of pfSense: `https://172.31.80.219/`.
+
+*Figure 3: pfSense menu after the configuration. The WAN (`vtnet0`) has `172.31.90.19/24` and the LAN (`vtnet1`) has `172.31.80.219/24`. OPT1 (`vtnet2`) has no IP for now. At the top, pfSense gives the address of its web page: `https://172.31.80.219/`.*
 
 **Check:** the menu shows the two IP addresses.
 
-**Common errors and fixes**
+**Possible problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| "not an IPv4 IP address!" | The gateway was typed with the mask (`/24`) | Type only the address: `172.31.90.254` |
-| No Internet on pfSense later | WAN and LAN swapped | Option **1) Assign Interfaces**, compare the MAC addresses |
-| DHCP enabled by mistake | Answered "y" | Redo option 2 for the interface and answer **n** |
+- If pfSense says "not an IPv4 IP address!", the gateway was probably typed with the mask (`/24`). It has to be typed alone, so we typed `172.31.90.254`. This is what happened to us (Figure 2).
+- If there is no Internet on pfSense later, the WAN and the LAN may be swapped. We can redo option **1) Assign Interfaces** and compare the MAC addresses.
+- If we answered "y" to DHCP by mistake, we redo option **2** for this interface and answer **n**.
 
 ### 3.4 Accessing the pfSense web interface
 
-The management network is private, so we use the **jump server** [1].
+The management network is private, so we use the **jump server**.
 
 1. From an EPHEC computer (or the VDI), open **Remote Desktop Connection**.
 2. Enter `193.190.65.82:33894` (groups 16 to 20) and log in with our personal credentials.
 3. On the jump server, open a browser and go to `https://172.31.80.219`.
 4. Log in to pfSense and change the default password.
 
-<!-- TODO: add screenshot of the pfSense login page or dashboard from the jump server -->
 
 **Check:** we see the pfSense dashboard.
 
