@@ -147,7 +147,7 @@ flowchart TB
 4. "Set this gateway as the default gateway?": **y**.
 5. IPv6 via DHCP6: **n**, and leave the IPv6 address empty.
 
-![Figure 2: WAN configuration in the console](images/fig02_wan_config.png)
+<img width="622" height="355" alt="image" src="https://github.com/user-attachments/assets/0679ae17-f854-4aa1-b3d5-965dc572a532" />
 
 *Figure 2: Configuration of the WAN interface in the pfSense console.*
 **What to look at:** the address `172.31.90.19/24` was accepted. The first gateway we typed (`172.31.90.254/24`) was refused with "not an IPv4 IP address!". We typed it again without the mask and it worked (see section 5).
