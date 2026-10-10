@@ -411,16 +411,33 @@ This step gave us an error, explained in section 5.
 
 
 *The interface `ens18` has the address `10.19.0.50/24`, marked `dynamic`, so it comes from our DHCP server. The ping to `8.8.8.8` gets replies, so the VM reaches the Internet through VLAN 190, pfSense and the WAN.*
+
+
 ---
 
 ## 5. Problems encountered
 
-| Symptom | Cause | Solution |
-|---|---|---|
-| "not an IPv4 IP address!" when setting the WAN gateway (Figure 2) | We typed `172.31.90.254/24`: the gateway must be given without the mask | We typed `172.31.90.254` only |
-| "This IPv4 address is the network address and cannot be used" on OPT2 (Figures 5 and 6) | We used `10.19.0.0`, which is the address of the subnet itself | We used `10.19.0.254`, a host address, as the gateway |
-| Warning "ISC DHCP has reached end-of-life" (Figure 8) | pfSense now recommends Kea | We switched the backend to Kea (Figure 9) and enabled the DHCP server on OPT2 again (Figure 10) |
-| `404 Not Found` when downloading the Debian ISO (Figure 17) | The file `debian-13.1.0-amd64-netinst.iso` is no longer at the address in the lab. The Debian server only keeps the latest version in the `current` folder | *(describe what you did: new file name, new URL, etc.)* |
+## 5. Problems we had
+
+### Problem 1: error on the WAN gateway (Figure 2)
+
+When we typed the gateway of the WAN, pfSense said "not an IPv4 IP address!". We had written `172.31.90.254/24`, but the gateway must be written without `/24`. We typed `172.31.90.254` and it worked.
+
+### Problem 2: error on the OPT2 address (Figures 5 and 6)
+
+On OPT2 we typed `10.19.0.0/24` and pfSense said "This IPv4 address is the network address and cannot be used". `10.19.0.0` is the name of the whole network, not an address for a machine. We used `10.19.0.254` instead, which is the gateway of our VMs.
+
+### Problem 3: ISC DHCP warning (Figures 8 to 10)
+
+After we set up the DHCP server, a yellow banner said that ISC DHCP is at end-of-life. We changed the DHCP backend to Kea (Figure 9). Then the DHCP server on OPT2 was off, so we ticked **Enable** again and typed the pool again (Figure 10).
+
+### Problem 4: 404 error on the Debian ISO (Figure 17)
+
+We tried to download the ISO with `wget` in the Proxmox shell, but the server answered "404 Not Found". This means that the file name from the lab was not found on the Debian server, so the problem was not our Internet connection. *(Write here what you did to solve it.)*
+
+![Figure 17: wget error 404](images/fig17_wget_404.png)
+
+*Figure 17: `wget` in the Proxmox shell. The server answers "404 Not Found" for the file name of the lab.*
 
 
 <img width="727" height="277" alt="Screenshot 2026-10-08 160140" src="https://github.com/user-attachments/assets/4bc143f9-4c97-4bdd-8484-92d223e560d8" />
