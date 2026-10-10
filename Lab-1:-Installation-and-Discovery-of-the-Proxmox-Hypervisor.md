@@ -410,7 +410,7 @@ This step gave us an error, explained in section 5.
 
 
 
-Figure 18: The interface `ens18` has the address `10.19.0.50/24`, marked `dynamic`, so it comes from our DHCP server. The ping to `8.8.8.8` gets replies, so the VM reaches the Internet through VLAN 190, pfSense and the WAN.*
+*The interface `ens18` has the address `10.19.0.50/24`, marked `dynamic`, so it comes from our DHCP server. The ping to `8.8.8.8` gets replies, so the VM reaches the Internet through VLAN 190, pfSense and the WAN.*
 ---
 
 ## 5. Problems encountered
