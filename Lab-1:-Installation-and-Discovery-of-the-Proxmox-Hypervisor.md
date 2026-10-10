@@ -39,51 +39,32 @@ Our group number is 19, so we used these values from the lab:
 | Jump server (groups 16 to 20) | 193.190.65.82:33894 |
 ## 2. Current state of the infrastructure
 
-### 2.1 Network diagram
+### 2.1 Network zones
 
-```mermaid
-flowchart TB
-    NET((Internet)) --- WAN["stuWan<br/>172.31.90.0/24"]
-    WAN --- FW["pfSense fwns1901<br/>WAN 172.31.90.19<br/>LAN 172.31.80.219<br/>VLAN 190: 10.19.0.254"]
-    FW --- MGM["stuMgm<br/>172.31.80.0/24"]
-    FW --- VMN["stuVmNet<br/>VLAN 190: 10.19.0.0/24"]
-    MGM --- PVE["Proxmox hyps1901<br/>172.31.80.19"]
-    VMN --- BR["Bridge vmnets (VLAN aware)"]
-    PVE --- BR
-    BR --- VM["Debian VM<br/>DHCP 10.19.0.50-100<br/>VLAN tag 190"]
-```
+- **stuWan**: connection to the Internet.
+- **stuMgm**: management network, used to reach the firewall and the hypervisor.
+- **stuVmNet**: network of the VMs. It is shared between all groups, so we use our own VLAN (190).
 
-*Figure 1: Network diagram of group 19.*
+### 2.2 Addressing plan
 
-**How to read Figure 1:** a packet from the Debian VM goes through the bridge `vmnets`, enters VLAN 190, reaches pfSense (10.19.0.254), goes out through the WAN (172.31.90.19) and reaches the Internet. Proxmox itself is managed through the **stuMgm** zone.
+**pfSense (fwns1901)**
+- WAN (`vtnet0`): `172.31.90.19/24`, gateway `172.31.90.254`.
+- LAN (`vtnet1`): `172.31.80.219/24`, no gateway. This is the management network.
+- OPT1 (`vtnet2`): no IP, it carries the VLAN.
+- OPT2 (`vtnet2.190`): `10.19.0.254/24`. This is the gateway of the VMs.
 
-### 2.2 Network zones (Layer 2)
+**Proxmox (hyps1901)**
+- Management interface (`nic0`): `172.31.80.19/24`, gateway `172.31.80.254`, FQDN `hyps1901.lab.ephec-ti.be`.
+- Bridge `vmnets`: no IP, VLAN aware.
 
-| Zone | Role |
-|---|---|
-| stuWan | Connection to the Internet |
-| stuMgm | Management network (access to firewall and hypervisors) |
-| stuVmNet | Network of the VMs (shared between groups, so isolated with a VLAN) |
+**Debian VM**
+- Interface `ens18`: IP given by DHCP (10.19.0.50 to 10.19.0.100), gateway `10.19.0.254`, VLAN tag 190.
 
-### 2.3 Addressing plan
+### 2.3 What is in place
 
-| Device | Interface | IP address | Gateway | Notes |
-|---|---|---|---|---|
-| pfSense | WAN (`vtnet0`, stuWan) | 172.31.90.19/24 | 172.31.90.254 | Static IP, set as default gateway |
-| pfSense | LAN (`vtnet1`, stuMgm) | 172.31.80.219/24 | none | This is the management interface |
-| pfSense | OPT1 (`vtnet2`, stuVmNet) | no IP | none | Carries the VLAN |
-| pfSense | OPT2 (`vtnet2.190`) | 10.19.0.254/24 | none | Gateway of the VMs, DHCP pool 10.19.0.50 to 10.19.0.100 |
-| Proxmox | Management interface (`nic0`) | 172.31.80.19/24 | 172.31.80.254 | FQDN: hyps1901.lab.ephec-ti.be |
-| Proxmox | Bridge `vmnets` | no IP | none | VLAN aware |
-| Debian VM | network card | DHCP (10.19.0.x) | 10.19.0.254 | VLAN tag 190 |
-
-> **Rules used:** VLAN ID = GID0 (group 19 gives 190). VM subnet = 10.GID.0.0/24 (group 19 gives 10.19.0.0/24). WAN IP = 172.31.90.GID. LAN IP = 172.31.80.2GID [1].
-
-### 2.4 What is in place
-
-- **pfSense**: 3 interfaces (WAN, LAN, OPT1), a VLAN 190 interface (OPT2) with a DHCP server (Kea), and an "allow any/any" rule on this VLAN.
-- **Proxmox**: installed on the virtual disk `/dev/vda` (ext4), with a VLAN-aware bridge `vmnets`, a ZFS volume and the Debian netinst ISO.
-- **Debian VM**: 8 GB disk (VirtIO Block), in VLAN 190.
+- **pfSense**: the WAN and the LAN have their static IP (Figure 3). VLAN 190 is created on `vtnet2` and the interface OPT2 has the address `10.19.0.254/24` (Figures 4 to 6). There is an "allow any/any" rule on OPT2 (Figure 7) and a Kea DHCP server with the pool 10.19.0.50 to 10.19.0.100 (Figure 10).
+- **Proxmox**: installed on the disk `/dev/vda` with the management IP `172.31.80.19/24` (Figures 12 and 13). We created a ZFS volume (Figure 15) and the bridge `vmnets`.
+- **Debian VM**: it gets the address `10.19.0.50/24` by DHCP and can reach the Internet (Figure 18).
 
 ---
 
