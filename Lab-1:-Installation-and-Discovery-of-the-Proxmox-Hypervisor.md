@@ -462,14 +462,12 @@ We tried to download the ISO with `wget` in the Proxmox shell, but the server an
 2. Network: bridge `vmnets`, **VLAN tag 190**, firewall disabled.
 3. After boot, check with `ip a` that the VM received an address in `10.19.0.50` to `10.19.0.100`.
 
-### 6.3 Checking the health of the infrastructure
+### 6.3 Checking that everything works
 
-| What to check | Where / how | Expected |
-|---|---|---|
-| pfSense interfaces | **Status > Interfaces** | WAN, LAN, OPT2 are "up" |
-| DHCP leases | **Status > DHCP Leases** | Each VM has an address |
-| ZFS pool | Proxmox: **Disks > ZFS** | Health "ONLINE" |
-| Internet from a VM | `ping 8.8.8.8` | Replies |
+- **pfSense interfaces:** in **Status > Interfaces**, the WAN, the LAN and OPT2 must be "up".
+- **DHCP:** in **Status > DHCP Leases**, each VM must have an address.
+- **ZFS volume:** in Proxmox, in **Disks > ZFS**, the health must be "ONLINE".
+- **Internet from a VM:** `ping 8.8.8.8` must get replies.
 
 ### 6.4 Restarting after a shutdown
 
