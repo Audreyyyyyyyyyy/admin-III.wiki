@@ -25,22 +25,18 @@
 
 ## 1. Introduction
 
-In this lab, we built the first part of a small virtualized company network. We installed:
+In this lab we started to build a small company network on virtual machines. We installed a pfSense firewall (used as a router for now), a Proxmox hypervisor and a Debian VM. The goal is that the Debian VM can reach the Internet through the firewall [1].
 
-- a **pfSense firewall**, which acts as a router for now,
-- a **Proxmox VE hypervisor**,
-- a **Debian virtual machine (VM)** placed in its own VLAN.
+Our group number is 19, so we used these values from the lab:
 
-**Goal:** the Debian VM must have full Internet access through the firewall [1].
-
-**Short vocabulary:**
-
-- **Hypervisor**: software that runs virtual machines. Proxmox is a "bare metal" hypervisor, installed directly on the server [2].
-- **VLAN**: a virtual network. It separates the traffic of several groups on the same physical network [3].
-- **Linux bridge**: a virtual switch inside Proxmox. Plugging a VM into a bridge is like plugging a cable into a switch [2].
-
----
-
+| Item | Value |
+|---|---|
+| VLAN ID (GID0) | 190 |
+| VM subnet (10.GID.0.0/24) | 10.19.0.0/24 |
+| pfSense WAN (172.31.90.GID) | 172.31.90.19 |
+| pfSense LAN (172.31.80.2GID) | 172.31.80.219 |
+| Proxmox management IP (172.31.80.GID) | 172.31.80.19 |
+| Jump server (groups 16 to 20) | 193.190.65.82:33894 |
 ## 2. Current state of the infrastructure
 
 ### 2.1 Network diagram
@@ -147,6 +143,7 @@ flowchart TB
 4. "Set this gateway as the default gateway?": **y**.
 5. IPv6 via DHCP6: **n**, and leave the IPv6 address empty.
 
+
 <img width="622" height="355" alt="image" src="https://github.com/user-attachments/assets/0679ae17-f854-4aa1-b3d5-965dc572a532" />
 
 *Figure 2: Configuration of the WAN interface in the pfSense console.*
@@ -154,7 +151,8 @@ flowchart TB
 
 **LAN IP (menu option 2, interface 2):** same procedure, with the address `172.31.80.219/24`, no gateway, no IPv6, and **no DHCP server**.
 
-![Figure 3: pfSense menu with the IP addresses](images/fig03_menu_ips.png)
+
+<img width="612" height="347" alt="Screenshot 2026-10-08 085748" src="https://github.com/user-attachments/assets/04f836c8-23e7-40f6-b832-0cf5e6c6c3b6" />
 
 *Figure 3: pfSense console menu after the configuration.*
 **What to look at:** WAN is `vtnet0` with `172.31.90.19/24`, LAN is `vtnet1` with `172.31.80.219/24`, and OPT1 (`vtnet2`) has no IP, as planned. The text at the top gives the web address of pfSense: `https://172.31.80.219/`.
@@ -200,7 +198,8 @@ The management network is private, so we use the **jump server** [1].
 4. **VLAN Tag:** `190` (VLAN ID = GID0).
 5. **Description:** `vlangroupe19`. Click **Save**.
 
-![Figure 4: VLAN creation](images/fig04_vlan.png)
+
+<img width="742" height="487" alt="Screenshot 2026-10-08 141909" src="https://github.com/user-attachments/assets/b1968920-3428-46bc-beee-c1d5a68f9ef7" />
 
 *Figure 4: Creation of VLAN 190 on `vtnet2`.*
 **What to look at:** the parent interface is `vtnet2` (opt1), the tag type is the default C-Tag, and the VLAN tag is 190.
@@ -209,12 +208,15 @@ The management network is private, so we use the **jump server** [1].
 7. Click **OPT2** and configure it: tick **Enable interface**, IPv4 Configuration Type **Static IPv4**, IPv6 **None**, IPv4 address `10.19.0.254` / `24`, upstream gateway **None**.
 8. Click **Save**, then **Apply Changes**.
 
-![Figure 5: First try with the wrong address](images/fig05_opt2_wrong_ip.png)
+
+<img width="798" height="810" alt="Screenshot 2026-10-08 142044" src="https://github.com/user-attachments/assets/74552576-416a-4911-be1d-84e260bc76f4" />
+
 
 *Figure 5: OPT2 configured with the address `10.19.0.0/24`.*
 **What to look at:** the address field contains `10.19.0.0`. This is the network address of the subnet, and pfSense refuses it.
 
-![Figure 6: Error message on OPT2](images/fig06_opt2_error.png)
+
+<img width="802" height="872" alt="Screenshot 2026-10-08 142155" src="https://github.com/user-attachments/assets/571e794e-ceb5-4b6d-b969-d44d33a31fc8" />
 
 *Figure 6: pfSense error "This IPv4 address is the network address and cannot be used".*
 **What to look at:** the red banner is the error from the first try. The field now contains `10.19.0.254`, the correct address (the last usable address, used as the gateway of the VMs), which we saved.
@@ -238,7 +240,8 @@ The management network is private, so we use the **jump server** [1].
 2. Click **Add** and create a rule: Action **Pass**, Protocol **Any**, Source **Any**, Destination **Any**. Description: `fireWall vlan190`.
 3. Click **Save**, then **Apply Changes**.
 
-![Figure 7: Rule on OPT2](images/fig07_rule.png)
+
+<img width="802" height="272" alt="Screenshot 2026-10-08 142612" src="https://github.com/user-attachments/assets/c7c7d292-9587-406b-9a01-292beff2e17a" />
 
 *Figure 7: Allow any/any rule on OPT2.*
 **What to look at:** the rule (IPv4, source `*`, destination `*`) is listed under the tab **OPT2**, and the green banner confirms that the changes were applied.
@@ -259,21 +262,26 @@ The management network is private, so we use the **jump server** [1].
 2. Tick **Enable DHCP server on OPT2 interface**.
 3. Address pool range: from `10.19.0.50` to `10.19.0.100`. Click **Save**.
 
-![Figure 8: DHCP configuration with ISC DHCP](images/fig08_dhcp_isc.png)
+
+<img width="816" height="607" alt="Screenshot 2026-10-08 142901" src="https://github.com/user-attachments/assets/6ac09afc-da5b-479e-a472-01553dd5a2c6" />
 
 *Figure 8: DHCP server on OPT2 (ISC DHCP).*
 **What to look at:** DHCP is enabled on OPT2, the subnet is `10.19.0.0/24` and the pool is `10.19.0.50` to `10.19.0.100`. The yellow banner at the top says that ISC DHCP is at end-of-life.
 
 Because of this warning, we switched to the newer backend **Kea DHCP**: **System > Advanced > Networking**, "Server Backend" = **Kea DHCP**, then **Save** [4].
 
-![Figure 9: Kea DHCP backend selected](images/fig09_kea_backend.png)
+
+<img width="710" height="217" alt="Screenshot 2026-10-08 142940" src="https://github.com/user-attachments/assets/2f1c1c49-0f35-478d-8caa-4575da748a8d" />
+
 
 *Figure 9: Server backend changed to Kea DHCP.*
 **What to look at:** the radio button **Kea DHCP** is selected and the green banner confirms the change.
 
 After the switch, the DHCP server on OPT2 was disabled, so we ticked **Enable** again and entered the pool again.
 
-![Figure 10: DHCP configuration with Kea](images/fig10_kea_dhcp.png)
+
+<img width="732" height="757" alt="Screenshot 2026-10-08 143504" src="https://github.com/user-attachments/assets/54979356-11ff-4b94-a965-4233979ee246" />
+
 
 *Figure 10: Final DHCP configuration on OPT2 (Kea).*
 **What to look at:** "DHCP Backend" is Kea, **Enable** is ticked, and the pool is `10.19.0.50` to `10.19.0.100`.
@@ -292,7 +300,9 @@ After the switch, the DHCP server on OPT2 was disabled, so we ticked **Enable** 
 
 From the pfSense console, we use option **7) Ping host** with `www.google.com`.
 
-![Figure 11: Ping from pfSense](images/fig11_ping_pfsense.png)
+
+<img width="722" height="795" alt="Screenshot 2026-10-08 144641" src="https://github.com/user-attachments/assets/2d38f634-ab90-4a82-ac40-8a17c6bd48b1" />
+
 
 *Figure 11: Ping from the pfSense console to www.google.com.*
 **What to look at:** the replies come from `142.251.154.119` and "3 packets transmitted, 3 packets received". The name was resolved, so the firewall has Internet access **and** DNS.
@@ -318,19 +328,22 @@ From the pfSense console, we use option **7) Ping host** with `www.google.com`.
    - FQDN: `hyps1901.lab.ephec-ti.be`
 5. Ignore the low space warning [1].
 
-![Figure 12: Management network configuration](images/fig12_proxmox_network.png)
+<img width="1020" height="786" alt="Screenshot 2026-10-08 150349" src="https://github.com/user-attachments/assets/e61d862a-8ad9-4922-b80d-cff47d7e3b2b" />
 
 *Figure 12: Management network page of the Proxmox installer.*
 **What to look at:** the interface is `nic0` (MAC `bc:24:11:57:1c:b3`), the FQDN is `hyps1901.lab.ephec-ti.be`, and the address is `172.31.80.19/24` with gateway and DNS `172.31.80.254`.
 
-![Figure 13: Installation summary](images/fig13_summary.png)
+
+<img width="1062" height="847" alt="Screenshot 2026-10-08 150437" src="https://github.com/user-attachments/assets/1c424637-7490-4bbf-b902-8aad2a93a63f" />
 
 *Figure 13: Summary page before the installation.*
 **What to look at:** the disk is `/dev/vda`, the country is Belgium, the keymap is `fr-be`, the management interface is `nic0` and the network values are the same as in Figure 12.
 
 6. Click **Install**. The machine reboots automatically.
 
-![Figure 14: First boot of Proxmox](images/fig14_first_boot.png)
+
+<img width="746" height="196" alt="Screenshot 2026-10-08 151253" src="https://github.com/user-attachments/assets/0c002ddf-631d-4c1a-b2e5-03070a1ab28b" />
+
 
 *Figure 14: Login prompt of the new hypervisor.*
 **What to look at:** the prompt shows `hyps1901`. The installation worked and we can log in as `root`.
@@ -362,7 +375,9 @@ From the jump server, we open `https://172.31.80.19:8006` (port 8006 is the Prox
 1. Go to **Disks > ZFS > Create: ZFS**.
 2. Choose **RAID 1 (Mirror)** with the two available disks.
 
-![Figure 15: ZFS volume](images/fig15_zfs.png)
+
+<img width="1061" height="900" alt="Screenshot 2026-10-08 153611" src="https://github.com/user-attachments/assets/34672826-7e56-4f88-9997-efdf1ab77a53" />
+
 
 *Figure 15: Disks > ZFS on the node `hyps1901`.*
 **What to look at:** the pool named `ZFS` exists (size 16.64 GB, all free). The task log at the bottom shows "ZFS Storage ZFS - Create". If one disk fails, the data stays on the other one [5].
@@ -372,7 +387,9 @@ From the jump server, we open `https://172.31.80.19:8006` (port 8006 is the Prox
 1. Go to **local > ISO Images > Download from URL**.
 2. Enter the URL of the Debian netinst ISO given in the lab [1][6] and click **Download**.
 
-![Figure 16: Download from URL](images/fig16_iso_download.png)
+
+<img width="1055" height="947" alt="Screenshot 2026-10-08 154148" src="https://github.com/user-attachments/assets/b6f901d0-3f51-4af7-8953-8b9f72ab80ac" />
+
 
 *Figure 16: "Download from URL" window for the Debian netinst ISO.*
 **What to look at:** the URL ends with `debian-13.1.0-amd64-netinst.iso` and the file name field is filled in.
@@ -441,7 +458,9 @@ This step gave us an error, explained in section 5.
 | Warning "ISC DHCP has reached end-of-life" (Figure 8) | pfSense now recommends Kea | We switched the backend to Kea (Figure 9) and enabled the DHCP server on OPT2 again (Figure 10) |
 | `404 Not Found` when downloading the Debian ISO (Figure 17) | The file `debian-13.1.0-amd64-netinst.iso` is no longer at the address in the lab. The Debian server only keeps the latest version in the `current` folder | *(describe what you did: new file name, new URL, etc.)* |
 
-![Figure 17: wget error 404 on the Debian ISO](images/fig17_wget_404.png)
+
+<img width="727" height="277" alt="Screenshot 2026-10-08 160140" src="https://github.com/user-attachments/assets/4bc143f9-4c97-4bdd-8484-92d223e560d8" />
+
 
 *Figure 17: Download test from the Proxmox shell with `wget`.*
 **What to look at:** the server answers "404 Not Found" for the file name given in the lab, so the file name itself is the problem and not the Internet connection (the connection to `cdimage.debian.org` is established).
