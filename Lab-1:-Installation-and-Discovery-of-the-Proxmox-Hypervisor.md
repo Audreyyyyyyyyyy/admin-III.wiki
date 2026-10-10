@@ -70,13 +70,12 @@ Our group number is 19, so we used these values from the lab:
 
 ## 3. Procedures
 
-> **Tip for the reader:** each step has a **Check** line (how to know it worked) and a **Common errors and fixes** table.
 
 ### 3.0 Prerequisites
 
 - Our group number (GID = 19) and our account `stu19` on the common hypervisor [1].
 - Access to the EPHEC network, or to the VDI if we work from home [1].
-- The MAC address of each network card of the firewall VM and of the hypervisor VM (see step 3.1).
+- The MAC address of each network card of the firewall VM and of the hypervisor VM.
 
 | Item | Our value |
 |---|---|
