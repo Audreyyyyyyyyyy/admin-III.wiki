@@ -408,9 +408,9 @@ This step gave us an error, explained in section 5.
 
 <img width="986" height="720" alt="Screenshot 2026-10-08 164832" src="https://github.com/user-attachments/assets/8fcf06ad-c00a-4163-909e-73c7319253ec" />
 
-![Figure 18: ip a and ping from the Debian VM](images/fig18_debian_ip_ping.png)
 
-*Figure 18: The interface `ens18` has the address `10.19.0.50/24`, marked `dynamic`, so it comes from our DHCP server. The ping to `8.8.8.8` gets replies, so the VM reaches the Internet through VLAN 190, pfSense and the WAN.*
+
+Figure 18: The interface `ens18` has the address `10.19.0.50/24`, marked `dynamic`, so it comes from our DHCP server. The ping to `8.8.8.8` gets replies, so the VM reaches the Internet through VLAN 190, pfSense and the WAN.*
 ---
 
 ## 5. Problems encountered
