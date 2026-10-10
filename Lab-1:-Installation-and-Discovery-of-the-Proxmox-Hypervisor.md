@@ -155,13 +155,11 @@ The management network is private, so we use the **jump server**.
 
 **Check:** we see the pfSense dashboard.
 
-**Common errors and fixes**
+**Possible problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| The page does not load | We are on our own PC, not on the jump server | Open the browser inside the Remote Desktop session |
-| Certificate warning | pfSense uses a self-signed certificate | Normal. Click "Advanced", then "Continue" |
-| RDP does not connect | Wrong port | Groups 16 to 20 use port `33894` [1] |
+- If the page does not load, we are probably on our own PC and not on the jump server. We have to open the browser inside the Remote Desktop session.
+- If the browser shows a certificate warning, it is normal because pfSense uses a self-signed certificate. We click "Advanced", then "Continue".
+- If the Remote Desktop connection does not work, the port is probably wrong. Groups 16 to 20 use port `33894`.
 
 ### 3.5 Creating the VLAN for the VMs
 
@@ -198,14 +196,12 @@ The management network is private, so we use the **jump server**.
 
 **Check:** in **Status > Interfaces**, OPT2 is "up" with the IP `10.19.0.254`.
 
-**Common errors and fixes**
+**Possible problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| "This IPv4 address is the network address and cannot be used" | We typed `10.19.0.0` | Use a host address: `10.19.0.254` |
-| Interface is "down" | "Enable interface" not ticked | Tick it, **Save**, **Apply Changes** |
-| VLAN on the wrong card | Wrong parent | The parent must be `vtnet2` |
-| Changes ignored | **Apply Changes** forgotten | Click it and wait a few seconds |
+- If pfSense says "This IPv4 address is the network address and cannot be used", we typed the address of the subnet (`10.19.0.0`) instead of a host address. We used `10.19.0.254`. This is what happened to us (Figures 5 and 6).
+- If the interface stays "down", "Enable interface" is probably not ticked. We tick it, then click **Save** and **Apply Changes**.
+- If the VLAN is on the wrong network card, the parent interface is wrong. It has to be `vtnet2`.
+- If a change seems ignored, we probably forgot to click **Apply Changes**. We click it and wait a few seconds.
 
 ### 3.6 Firewall rule
 
@@ -223,11 +219,9 @@ The management network is private, so we use the **jump server**.
 
 **Check:** the rule appears under **Firewall > Rules > OPT2**.
 
-**Common errors and fixes**
+**Possible problem:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| VMs cannot reach the Internet later | No rule, or rule on the wrong interface | Create it under the **OPT2** tab |
+- If the VMs cannot reach the Internet later, the rule may be missing or on the wrong interface. We have to create it under the **OPT2** tab, and not under WAN or LAN.
 
 ### 3.7 DHCP server for the VMs
 
@@ -263,13 +257,11 @@ After the switch, the DHCP server on OPT2 was disabled, so we ticked **Enable** 
 
 **Check:** later, **Status > DHCP Leases** shows our VM.
 
-**Common errors and fixes**
+**Possible problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| DHCP stopped after the backend change | The new backend starts disabled | Tick **Enable** again and re-enter the pool |
-| The VM gets no IP | DHCP not enabled on OPT2, or wrong VLAN tag on the VM | Check both (tag must be 190) |
-| DHCP enabled on LAN or WAN | Wrong interface | Disable it right away |
+- After we changed the backend to Kea, the DHCP server on OPT2 was disabled. We ticked **Enable** again and typed the pool again. This is what happened to us (Figure 10).
+- If the VM gets no IP, DHCP may not be enabled on OPT2, or the VM may have the wrong VLAN tag. We check both (the tag must be 190).
+- If DHCP is enabled on the LAN or the WAN by mistake, we disable it right away, because these networks are shared with other groups.
 
 ### 3.8 pfSense validation
 
@@ -284,12 +276,10 @@ From the pfSense console, we use option **7) Ping host** with `www.google.com`.
 
 **Check:** the ping answers.
 
-**Common errors and fixes**
+**Possible problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| `8.8.8.8` answers but not `www.google.com` | DNS problem | Check the DNS server in **System > General Setup** |
-| Nothing answers | Wrong WAN IP, gateway or assignment | Check step 3.3 |
+- If `8.8.8.8` answers but not `www.google.com`, it is a DNS problem. 
+- If nothing answers, the WAN IP, the gateway or the interface assignment may be wrong. We check step 3.3.
 
 ### 3.9 Installing Proxmox
 
@@ -325,12 +315,10 @@ From the pfSense console, we use option **7) Ping host** with `www.google.com`.
 
 **Check:** the Proxmox login page opens at `https://172.31.80.19:8006` from the jump server.
 
-**Common errors and fixes**
+**Possible problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| We cannot reach Proxmox after install | Wrong network card selected | Compare the MAC with step 3.1, reinstall or edit `/etc/network/interfaces` [2] |
-| Wrong disk selected | Mistake | The lab requires the 8 GB disk. Reinstall |
+- If we cannot reach Proxmox after the installation, we probably chose the wrong network card. We compare the MAC address with the one from step 3.1, then we reinstall or edit `/etc/network/interfaces` .
+- If we chose the wrong disk, we have to reinstall, because the lab requires the 8 GB disk.
 
 ### 3.10 Configuring Proxmox
 
@@ -373,14 +361,11 @@ This step gave us an error, explained in section 5.
 
 **Check:** the bridge `vmnets` is "active", the ZFS pool is "ONLINE", and the ISO is in **local**.
 
-**Common errors and fixes**
+**Possible problems:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| VMs have no network later | VLAN aware not ticked, or wrong port | Edit the bridge |
-| Changes not applied | Forgot to apply | **Apply Configuration** |
-| ISO download fails with 404 | File name changed on the Debian server | See section 5 |
-| ZFS cannot be created | Disks in use | Select the two free disks, not the system disk |
+- If the VMs have no network later, the bridge `vmnets` may not be VLAN aware, or it may have the wrong port. We edit the bridge and check both. We also have to click **Apply Configuration**, otherwise nothing changes.
+- If the ISO download fails with "404 Not Found", the file name does not exist anymore on the Debian server. This is what happened to us (Figure 17 and section 5).
+- If the ZFS volume cannot be created, the disks may already be in use. We have to select the two free disks and not the system disk.
 
 ### 3.11 Validating the VLAN configuration
 
@@ -404,11 +389,9 @@ This step gave us an error, explained in section 5.
 
 **Check:** `ip a` in the VM shows an address in `10.19.0.50` to `10.19.0.100`.
 
-**Common errors and fixes**
+**Possible problem:**
 
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| "No network" in the installer | Wrong VLAN tag, firewall option on, or DHCP issue | Check tag 190, firewall disabled, DHCP on OPT2 |
+- If the Debian installer says "no network" or cannot get an IP, we check the VLAN tag (it must be 190), the firewall option of the VM (it must be disabled) and the DHCP server on OPT2.
 
 ---
 
@@ -422,6 +405,12 @@ This step gave us an error, explained in section 5.
 | Debian VM gets an IP by DHCP (`ip a`) | IP in 10.19.0.50 to 100 | *(to confirm)* |
 | `ping www.google.com` from the Debian VM | OK | *(to confirm)* |
 
+
+<img width="986" height="720" alt="Screenshot 2026-10-08 164832" src="https://github.com/user-attachments/assets/8fcf06ad-c00a-4163-909e-73c7319253ec" />
+
+![Figure 18: ip a and ping from the Debian VM](images/fig18_debian_ip_ping.png)
+
+*Figure 18: The interface `ens18` has the address `10.19.0.50/24`, marked `dynamic`, so it comes from our DHCP server. The ping to `8.8.8.8` gets replies, so the VM reaches the Internet through VLAN 190, pfSense and the WAN.*
 ---
 
 ## 5. Problems encountered
