@@ -400,10 +400,10 @@ This step gave us an error, explained in section 5.
 | Test | Expected result | Result |
 |---|---|---|
 | Access pfSense from the jump server | OK | OK |
-| `ping www.google.com` from pfSense | OK | OK (Figure 11) |
-| `ping 10.19.0.254` from Proxmox | OK | *(to confirm)* |
-| Debian VM gets an IP by DHCP (`ip a`) | IP in 10.19.0.50 to 100 | *(to confirm)* |
-| `ping www.google.com` from the Debian VM | OK | *(to confirm)* |
+| `ping www.google.com` from pfSense | OK | OK |
+| `ping 10.19.0.254` from Proxmox | OK | OK |
+| Debian VM gets an IP by DHCP (`ip a`) | IP in 10.19.0.50 to 100 | 10.19.0.50 |
+| `ping www.google.com` from the Debian VM | OK | OK |
 
 
 <img width="986" height="720" alt="Screenshot 2026-10-08 164832" src="https://github.com/user-attachments/assets/8fcf06ad-c00a-4163-909e-73c7319253ec" />
@@ -427,12 +427,6 @@ When we typed the gateway of the WAN, pfSense said "not an IPv4 IP address!". We
 On OPT2 we typed `10.19.0.0/24` and pfSense said "This IPv4 address is the network address and cannot be used". `10.19.0.0` is the name of the whole network, not an address for a machine. We used `10.19.0.254` instead, which is the gateway of our VMs.
 
 
-### Problem 3: 404 error on the Debian ISO 
-
-We tried to download the ISO with `wget` in the Proxmox shell, but the server answered "404 Not Found". This means that the file name from the lab was not found on the Debian server, so the problem was not our Internet connection.
-
-
-*Figure 17: `wget` in the Proxmox shell. The server answers "404 Not Found" for the file name of the lab.*
 
 
 
