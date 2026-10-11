@@ -25,7 +25,7 @@
 
 ## 1. Introduction
 
-In this lab we started to build a small company network on virtual machines. We installed a pfSense firewall (used as a router for now), a Proxmox hypervisor and a Debian VM. The goal is that the Debian VM can reach the Internet through the firewall [1].
+In this lab we started to build a small company network on virtual machines. We installed a pfSense firewall (used as a router for now), a Proxmox hypervisor and a Debian VM. The goal is that the Debian VM can reach the Internet through the firewall.
 
 Our group number is 19, so we used these values from the lab:
 
@@ -73,8 +73,8 @@ Our group number is 19, so we used these values from the lab:
 
 ### 3.0 Prerequisites
 
-- Our group number (GID = 19) and our account `stu19` on the common hypervisor [1].
-- Access to the EPHEC network, or to the VDI if we work from home [1].
+- Our group number (GID = 19) and our account `stu19` on the common hypervisor .
+- Access to the EPHEC network, or to the VDI if we work from home .
 - The MAC address of each network card of the firewall VM and of the hypervisor VM.
 
 | Item | Our value |
@@ -163,7 +163,7 @@ The management network is private, so we use the **jump server**.
 
 ### 3.5 Creating the VLAN for the VMs
 
-**Goal:** the VM network is shared between all groups. A VLAN keeps our traffic separate from the others [3].
+**Goal:** the VM network is shared between all groups. A VLAN keeps our traffic separate from the others .
 
 1. Go to **Interfaces > Assignments > VLANs** and click **Add**.
 2. **Parent Interface:** `vtnet2` (OPT1).
@@ -205,7 +205,7 @@ The management network is private, so we use the **jump server**.
 
 ### 3.6 Firewall rule
 
-**Goal:** by default pfSense blocks the traffic on a new interface. This rule lets the traffic of our VM network go to the other interfaces, especially to the WAN for Internet access [1].
+**Goal:** by default pfSense blocks the traffic on a new interface. This rule lets the traffic of our VM network go to the other interfaces, especially to the WAN for Internet access .
 
 1. Go to **Firewall > Rules** and select the tab **OPT2**.
 2. Click **Add** and create a rule: Action **Pass**, Protocol **Any**, Source **Any**, Destination **Any**. Description: `fireWall vlan190`.
@@ -237,7 +237,7 @@ The management network is private, so we use the **jump server**.
 *Figure 8: DHCP server on OPT2 (ISC DHCP).*
 **What to look at:** DHCP is enabled on OPT2, the subnet is `10.19.0.0/24` and the pool is `10.19.0.50` to `10.19.0.100`. The yellow banner at the top says that ISC DHCP is at end-of-life.
 
-Because of this warning, we switched to the newer backend **Kea DHCP**: **System > Advanced > Networking**, "Server Backend" = **Kea DHCP**, then **Save** [4].
+Because of this warning, we switched to the newer backend **Kea DHCP**: **System > Advanced > Networking**, "Server Backend" = **Kea DHCP**, then **Save** .
 
 
 <img width="710" height="217" alt="Screenshot 2026-10-08 142940" src="https://github.com/user-attachments/assets/2f1c1c49-0f35-478d-8caa-4575da748a8d" />
@@ -291,7 +291,7 @@ From the pfSense console, we use option **7) Ping host** with `www.google.com`.
    - Gateway: `172.31.80.254`
    - DNS: `172.31.80.254`
    - FQDN: `hyps1901.lab.ephec-ti.be`
-5. Ignore the low space warning [1].
+5. Ignore the low space warning .
 
 <img width="1020" height="786" alt="Screenshot 2026-10-08 150349" src="https://github.com/user-attachments/assets/e61d862a-8ad9-4922-b80d-cff47d7e3b2b" />
 
@@ -322,7 +322,7 @@ From the pfSense console, we use option **7) Ping host** with `www.google.com`.
 
 ### 3.10 Configuring Proxmox
 
-From the jump server, we open `https://172.31.80.19:8006` (port 8006 is the Proxmox GUI) [1]. We do not confuse this GUI with the common hypervisor.
+From the jump server, we open `https://172.31.80.19:8006` (port 8006 is the Proxmox GUI) . We do not confuse this GUI with the common hypervisor.
 
 **a) Linux bridge `vmnets`**
 
@@ -343,12 +343,12 @@ From the jump server, we open `https://172.31.80.19:8006` (port 8006 is the Prox
 
 
 *Figure 15: Disks > ZFS on the node `hyps1901`.*
-**What to look at:** the pool named `ZFS` exists (size 16.64 GB, all free). The task log at the bottom shows "ZFS Storage ZFS - Create". If one disk fails, the data stays on the other one [5].
+**What to look at:** the pool named `ZFS` exists (size 16.64 GB, all free). The task log at the bottom shows "ZFS Storage ZFS - Create". If one disk fails, the data stays on the other one .
 
 **c) Debian ISO**
 
 1. Go to **local > ISO Images > Download from URL**.
-2. Enter the URL of the Debian netinst ISO given in the lab [1][6] and click **Download**.
+2. Enter the URL of the Debian netinst ISO given in the lab and click **Download**.
 
 
 <img width="1055" height="947" alt="Screenshot 2026-10-08 154148" src="https://github.com/user-attachments/assets/b6f901d0-3f51-4af7-8953-8b9f72ab80ac" />
@@ -371,7 +371,7 @@ This step gave us an error, explained in section 5.
 
 1. Go to **Network > Create > Linux VLAN**. Name: `vmnets.190`. IP: `10.19.0.253/24`. Click **Apply Configuration**.
 2. In the Proxmox shell, run `ping 10.19.0.254`.
-3. **Remove the IP** from `vmnets.190` afterwards. An IP on a non-management network exposes the hypervisor [1].
+3. **Remove the IP** from `vmnets.190` afterwards. An IP on a non-management network exposes the hypervisor .
 
 <!-- TODO: add screenshot of the ping to 10.19.0.254 -->
 
@@ -439,7 +439,7 @@ On OPT2 we typed `10.19.0.0/24` and pfSense said "This IPv4 address is the netwo
 
 1. Go to **Diagnostics > Backup & Restore**.
 2. Click **Download configuration as XML**.
-3. Store the file outside the VM. To restore, use the **Restore** section of the same page [7].
+3. Store the file outside the VM. To restore, use the **Restore** section of the same page .
 
 ### 6.2 Adding a new VM to the network
 
