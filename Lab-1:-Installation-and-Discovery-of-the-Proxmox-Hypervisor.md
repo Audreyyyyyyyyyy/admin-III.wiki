@@ -415,7 +415,6 @@ This step gave us an error, explained in section 5.
 
 ---
 
-## 5. Problems encountered
 
 ## 5. Problems we had
 
@@ -435,7 +434,7 @@ After we set up the DHCP server, a yellow banner said that ISC DHCP is at end-of
 
 We tried to download the ISO with `wget` in the Proxmox shell, but the server answered "404 Not Found". This means that the file name from the lab was not found on the Debian server, so the problem was not our Internet connection. *(Write here what you did to solve it.)*
 
-![Figure 17: wget error 404](images/fig17_wget_404.png)
+<img width="1055" height="947" alt="Screenshot 2026-10-08 154148" src="https://github.com/user-attachments/assets/7e73bc5d-74fc-4da1-9826-0af7b3d2ad05" />
 
 *Figure 17: `wget` in the Proxmox shell. The server answers "404 Not Found" for the file name of the lab.*
 
