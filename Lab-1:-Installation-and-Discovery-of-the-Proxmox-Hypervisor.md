@@ -431,7 +431,6 @@ On OPT2 we typed `10.19.0.0/24` and pfSense said "This IPv4 address is the netwo
 
 We tried to download the ISO with `wget` in the Proxmox shell, but the server answered "404 Not Found". This means that the file name from the lab was not found on the Debian server, so the problem was not our Internet connection.
 
-<img width="1055" height="947" alt="Screenshot 2026-10-08 154148" src="https://github.com/user-attachments/assets/7e73bc5d-74fc-4da1-9826-0af7b3d2ad05" />
 
 *Figure 17: `wget` in the Proxmox shell. The server answers "404 Not Found" for the file name of the lab.*
 
