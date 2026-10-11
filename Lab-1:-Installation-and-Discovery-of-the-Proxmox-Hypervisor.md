@@ -19,6 +19,7 @@
 5. [Problems encountered](#5-problems-encountered)
 6. [Management procedures](#6-management-procedures)
 7. [Conclusion](#7-conclusion)
+8. [Source](#8-source)
 
 ---
 
@@ -464,4 +465,9 @@ Start the firewall first, then the hypervisor, then the VMs. Without the firewal
 We now have a working firewall, a Proxmox hypervisor, and a Debian VM isolated in its own VLAN. We learned how to use VLANs to separate the traffic of several groups on a shared network, how to read pfSense error messages, and how a Linux bridge connects VMs to the physical network.
 
 ---
+
+## 8. Source
+
+EPHEC, *Network administration: Lab courses, Installation and discovery of the Proxmox hypervisor* 
+
 
