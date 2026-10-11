@@ -19,7 +19,6 @@
 5. [Problems encountered](#5-problems-encountered)
 6. [Management procedures](#6-management-procedures)
 7. [Conclusion](#7-conclusion)
-8. [Bibliography](#8-bibliography)
 
 ---
 
@@ -466,18 +465,3 @@ We now have a working firewall, a Proxmox hypervisor, and a Debian VM isolated i
 
 ---
 
-## 8. Bibliography
-
-[1] EPHEC, *Network administration: Lab courses, Installation and discovery of the Proxmox hypervisor* [course document], 2025.
-
-[2] Proxmox Server Solutions GmbH, "Network Configuration," *Proxmox VE Wiki*. [Online]. Available: https://pve.proxmox.com/wiki/Network_Configuration (accessed DD/MM/YYYY).
-
-[3] Netgate, "VLAN Configuration," *pfSense Documentation*. [Online]. Available: https://docs.netgate.com/pfsense/en/latest/vlan/index.html (accessed DD/MM/YYYY).
-
-[4] Netgate, "DHCP Server," *pfSense Documentation*. [Online]. Available: https://docs.netgate.com/pfsense/en/latest/services/dhcp/index.html (accessed DD/MM/YYYY).
-
-[5] Proxmox Server Solutions GmbH, "ZFS on Linux," *Proxmox VE Wiki*. [Online]. Available: https://pve.proxmox.com/wiki/ZFS_on_Linux (accessed DD/MM/YYYY).
-
-[6] Debian Project, "Debian on CD / netinst images." [Online]. Available: https://www.debian.org/distrib/netinst (accessed DD/MM/YYYY).
-
-[7] Netgate, "Backup and Restore," *pfSense Documentation*. [Online]. Available: https://docs.netgate.com/pfsense/en/latest/backup/index.html (accessed DD/MM/YYYY).
