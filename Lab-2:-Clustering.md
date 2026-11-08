@@ -16,7 +16,7 @@ Our values: cluster `cluster-19`, Proxmox 1 = hyps1901 (172.31.80.19), Proxmox 2
 ## 2. Procedures
  
 ### 2.1 Table of the network interfaces
-On each Proxmox we typed `ip -br link` to see the name and the MAC of each card, and we looked in System > Network to see the bridge of each card.
+On each Proxmox we opened the Shell and typed `ip -br link` to see the name and the MAC of each card. Then we went to the Network page of the node to see which bridge is linked to which card.
  
 | Proxmox | MAC address | Name in Linux | Bridge in Proxmox |
 |---|---|---|---|
@@ -30,7 +30,7 @@ On each Proxmox we typed `ip -br link` to see the name and the MAC of each card,
 | hyps1902 | bc:24:11:ef:df:1b | nic3 | san |
  
 ### 2.2 Creating the 3 bridges
-On each Proxmox: System > Network > Create > Linux Bridge, then **Apply Configuration**.
+On each Proxmox we went to the Network page of the node and created the three Linux Bridges with the values of the table below. At the end we clicked on **Apply Configuration**.
  
 | Bridge | IP (Proxmox 1 / Proxmox 2) | Options |
 |---|---|---|
@@ -49,27 +49,27 @@ To check, we pinged the second Proxmox on both networks.
 *Figure 2: Ping from hyps1901 to 10.250.1.119 and 10.250.0.119. 0% packet loss, so the bridges work.*
  
 ### 2.3 Creating the cluster
-Only on Proxmox 1, and we checked everything before clicking because we cannot undo it. Datacenter > Cluster > Create Cluster, name `cluster-19`, link 0 on the IP of the bridge migration (10.250.1.19). Then Join Information > Copy Information.
+We did this only on Proxmox 1, and we checked everything before clicking because we cannot undo it. In the Cluster page of the Datacenter, we clicked on Create Cluster and called it `cluster-19`. For the link 0 we chose the IP of the bridge migration (10.250.1.19). Then we clicked on Join Information and copied it.
  
 <img src="https://github.com/user-attachments/assets/e0291299-c58c-43ed-8ec9-3f95da94a9ec" alt="Figure 4" width="600"> 
  
 *Figure 3: Creation of the cluster cluster-19 on 10.250.1.19.*
  
 ### 2.4 Joining the cluster
-On Proxmox 2: Datacenter > Cluster > Join Cluster, we pasted the information, typed the root password of Proxmox 1 and used 10.250.1.119 as link 0. After that, in Datacenter > Options > Migration Settings, we chose the network 10.250.1.0/24 for the migrations.
+On Proxmox 2, in the Cluster page of the Datacenter, we clicked on Join Cluster. We pasted the information, typed the root password of Proxmox 1 and used 10.250.1.119 as link 0. After that, in the Options of the Datacenter, we changed the Migration Settings to use the network 10.250.1.0/24 for the migrations.
  
 <img src="https://github.com/user-attachments/assets/e0291299-c58c-43ed-8ec9-3f95da94a9ec" alt="Figure 4" width="600"> 
  
 *Figure 4: `pvecm status`. The cluster has 2 nodes and says "Quorate", so it works.*
  
 ### 2.5 SAN and shared LVM
-Datacenter > Storage > Add > iSCSI: ID `san-iscsi`, portal `10.250.0.204`, target ending with `group19` (we took care to choose our group), Nodes on All, and "Use LUNs directly" not ticked.
+In the Storage page of the Datacenter, we clicked on Add and chose iSCSI. We named it `san-iscsi`, we used the portal `10.250.0.204` and we chose the target ending with `group19`, we took care to choose our group. Nodes stays on All and we did not tick "Use LUNs directly".
  
 <img width="798" height="305" alt="image" src="https://github.com/user-attachments/assets/978a7546-308c-4c72-a295-07bc340df5fe" />
  
 *Figure 5: Add iSCSI with the target of group 19.*
  
-Then Datacenter > Storage > Add > LVM: base storage `san-iscsi`, the base volume of our group, **Shared** ticked, Nodes on All.
+Then, in the same Storage page, we clicked on Add again and chose LVM. The base storage is `san-iscsi`, the base volume is the one of our group, and we ticked **Shared**. Nodes stays on All.
  
 ## 3. Final tests and validation
  
