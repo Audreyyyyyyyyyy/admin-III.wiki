@@ -135,8 +135,8 @@ We did this **only on Proxmox 1** (the one with the VMs). Be careful: Proxmox do
 3. Cluster network (Link 0): `10.250.1.19` (the bridge migration).
 4. Click **Create** and wait for "TASK OK".
 
-<img width="1853" height="988" alt="image" src="https://github.com/user-attachments/assets/e0291299-c58c-43ed-8ec9-3f95da94a9ec" />
- 
+<img src="https://github.com/user-attachments/assets/e0291299-c58c-43ed-8ec9-3f95da94a9ec" alt="Figure 4" width="600"> 
+
 *Figure 3: Creation of the cluster. What to look at: the name is cluster-19 and the link 0 uses 10.250.1.19, which is the IP of the bridge migration.*
  
 5. Click **Join Information** and then **Copy Information**.
@@ -148,8 +148,8 @@ We did this **only on Proxmox 1** (the one with the VMs). Be careful: Proxmox do
 5. Click **Join**. The page reloads, so we log in again.
 Check: in the shell of Proxmox 1 we typed `pvecm status`.
  
-<img width="1770" height="697" alt="image" src="https://github.com/user-attachments/assets/748d1830-b910-4a04-8c63-278d4bbdd393" />
- 
+<img src="https://github.com/user-attachments/assets/748d1830-b910-4a04-8c63-278d4bbdd393" alt="Figure 4" width="600">  
+
 *Figure 4: Result of `pvecm status`. What to look at: the cluster is called cluster-19, there are 2 nodes, the expected votes and the total votes are 2, and the flag says "Quorate". It means both nodes are in the cluster and they agree together. On the left of the screen we can also see hyps1902 under the Datacenter.*
  
 Possible problems:
