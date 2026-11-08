@@ -1,5 +1,5 @@
 
-# Lab 2: Clustering and SAN (Group 19)
+# Lab 2: Clustering and SAN 
  
 Students who participated in this lab:
 - Audrey Ravalison
