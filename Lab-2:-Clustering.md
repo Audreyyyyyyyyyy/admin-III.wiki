@@ -111,6 +111,7 @@ On **each** Proxmox: select the node, go to **System > Network > Create > Linux 
 - Bridge ports: the card connected to **stuVmNet**
 Then we clicked **Apply Configuration** on each Proxmox.
  
+<img src="https://github.com/user-attachments/assets/a45210c4-44b2-4fd0-b7a5-e212f7e1ac0f" alt="Figure 4" width="600">
 <img width="1868" height="978" alt="image" src="https://github.com/user-attachments/assets/a45210c4-44b2-4fd0-b7a5-e212f7e1ac0f" />
  
 *Figure 1: Creation of the bridge "migration" on hyps1901. What to look at: the bridge san already exists with 10.250.0.19/24, and the pending changes at the bottom show the MTU 9000 on nic3.*
