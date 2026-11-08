@@ -84,4 +84,3 @@ Then Datacenter > Storage > Add > LVM: base storage `san-iscsi`, the base volume
  
 We now have a cluster of two Proxmox with a shared storage. We learned why a SAN is useful and how iSCSI and LVM work together. The most stressful part was creating the cluster, because we cannot go back after.
  
-Claude a terminé sa réponse.
