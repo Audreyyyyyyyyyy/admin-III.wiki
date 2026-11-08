@@ -112,13 +112,14 @@ On **each** Proxmox: select the node, go to **System > Network > Create > Linux 
 Then we clicked **Apply Configuration** on each Proxmox.
  
 <img src="https://github.com/user-attachments/assets/a45210c4-44b2-4fd0-b7a5-e212f7e1ac0f" alt="Figure 4" width="600">
-<img width="1868" height="978" alt="image" src="https://github.com/user-attachments/assets/a45210c4-44b2-4fd0-b7a5-e212f7e1ac0f" />
+
  
 *Figure 1: Creation of the bridge "migration" on hyps1901. What to look at: the bridge san already exists with 10.250.0.19/24, and the pending changes at the bottom show the MTU 9000 on nic3.*
  
 Check: we tested that both Proxmox can ping each other on the two new networks.
  
-<img width="1860" height="792" alt="image" src="https://github.com/user-attachments/assets/9f14d832-9b3e-4ac9-ba85-e50618e4687c" />
+
+<img src="https://github.com/user-attachments/assets/9f14d832-9b3e-4ac9-ba85-e50618e4687c" alt="Figure 4" width="600">
  
 *Figure 2: Ping from hyps1901 to 10.250.1.119 (migration) and to 10.250.0.119 (san). What to look at: 0% packet loss and very small times (less than 1 ms), so the two bridges work.*
  
