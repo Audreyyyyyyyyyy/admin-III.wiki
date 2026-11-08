@@ -58,8 +58,8 @@ We did this only on Proxmox 1, and we checked everything before clicking because
 ### 2.4 Joining the cluster
 On Proxmox 2, in the Cluster page of the Datacenter, we clicked on Join Cluster. We pasted the information, typed the root password of Proxmox 1 and used 10.250.1.119 as link 0. After that, in the Options of the Datacenter, we changed the Migration Settings to use the network 10.250.1.0/24 for the migrations.
  
-<img src="https://github.com/user-attachments/assets/e0291299-c58c-43ed-8ec9-3f95da94a9ec" alt="Figure 4" width="600"> 
- 
+<img src="https://github.com/user-attachments/assets/3c58ba35-d567-44a4-8119-61e09fdeb391" alt="Figure 4" width="600"> 
+
 *Figure 4: `pvecm status`. The cluster has 2 nodes and says "Quorate", so it works.*
  
 ### 2.5 SAN and shared LVM
