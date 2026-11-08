@@ -18,9 +18,16 @@ Our values: cluster `cluster-19`, Proxmox 1 = hyps1901 (172.31.80.19), Proxmox 2
 ### 2.1 Table of the network interfaces
 On each Proxmox we typed `ip -br link` to see the name and the MAC of each card, and we looked in System > Network to see the bridge of each card.
  
-| MAC address | Name in Linux | Bridge in Proxmox |
-|---|---|---|
-| ... | ... | ... |
+| Proxmox | MAC address | Name in Linux | Bridge in Proxmox |
+|---|---|---|---|
+| hyps1901 | bc:24:11:57:1c:b3 | nic0 | vmbr0 |
+| hyps1901 | bc:24:11:df:6a:bb | nic1 | vmnets |
+| hyps1901 | bc:24:11:3a:68:31 | nic2 | migration |
+| hyps1901 | bc:24:11:33:59:18 | nic3 | san |
+| hyps1902 | bc:24:11:41:40:9d | nic0 | vmbr0 |
+| hyps1902 | bc:24:11:76:c3:8e | nic1 | vmnets |
+| hyps1902 | bc:24:11:77:3e:11 | nic2 | migration |
+| hyps1902 | bc:24:11:ef:df:1b | nic3 | san |
  
 ### 2.2 Creating the 3 bridges
 On each Proxmox: System > Network > Create > Linux Bridge, then **Apply Configuration**.
