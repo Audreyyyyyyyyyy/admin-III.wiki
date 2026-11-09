@@ -1,11 +1,10 @@
-
 # Lab 2: Clustering and SAN 
  
 Students who participated in this lab:
 - Audrey Ravalison
 - Brian Marchal
-Group: 19 | Date: 08/11/2026
-Use of generative AI: spelling correction and rewording
+- Group: 19 | Date: 08/11/2026
+- Use of generative AI: spelling correction and rewording
  
 ## 1. Introduction
  
@@ -71,16 +70,14 @@ In the Storage page of the Datacenter, we clicked on Add and chose iSCSI. We nam
  
 Then, in the same Storage page, we clicked on Add again and chose LVM. The base storage is `san-iscsi`, the base volume is the one of our group, and we ticked **Shared**. Nodes stays on All.
  
+
 ## 3. Final tests and validation
  
 - The two Proxmox ping each other on san and on migration (Figure 2).
 - `pvecm status` shows 2 nodes and Quorate (Figure 4).
 - The 2 Debian VMs ping each other, we migrated one to the other Proxmox with the new LVM as storage, and they still ping each other.
-## 4. Problems we had
- 
-- At the beginning we could not reach 172.31.80.19 because we were on the VDI and not inside the jump server. We connected to the jump with Remote Desktop and used the browser there.
-- The task list shows an error "Update package database". Proxmox uses the paid repositories and we have no subscription. We did not need it for the lab.
-## 5. Conclusion
+
+## 4. Conclusion
  
 We now have a cluster of two Proxmox with a shared storage. We learned why a SAN is useful and how iSCSI and LVM work together. The most stressful part was creating the cluster, because we cannot go back after.
  
