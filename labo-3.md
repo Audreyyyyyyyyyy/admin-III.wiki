@@ -5,7 +5,7 @@ Students who participated in this lab:
 - Audrey Ravalison
 - Brian Marchal
 
-Group: 19 | Date: 23/11/2026 | Use of generative AI: *[to be completed by the group]*
+Group: 19 | Date: 23/11/2026 | Use of generative AI: to 
 
 > **Status of this page: work in progress.** Every step has a status: ✅ done, 🔄 in progress, ⏳ not done yet.
 > The steps marked ⏳ describe what we are going to do. They will be rewritten in the past tense, with figures, when we have done them.
