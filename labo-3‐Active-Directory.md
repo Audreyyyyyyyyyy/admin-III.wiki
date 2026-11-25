@@ -170,7 +170,7 @@ Check: `ping 10.19.0.254` and `ping 8.8.8.8` answer. Both pings work on our DC:
 
 *Figure 1: Ping from DC19-01 to the gateway 10.19.0.254 and to 8.8.8.8. Both answer with 0% loss.*
 
-![Figure 1](figure1-ping-dc.png)
+<img width="1523" height="616" alt="image" src="https://github.com/user-attachments/assets/1db6c20d-4e9d-4f8e-bd79-66148d357474" />
 
 Possible problem: if the ping does not answer, we check the gateway first. See section 5, problem 5.
 
@@ -190,7 +190,7 @@ Check: `Get-Service DNS, NTDS, Netlogon` shows "Running" for the three services,
 
 *Figure 2: Result of `Get-WindowsFeature` on the DC. The four roles are "Installed".*
 
-![Figure 2](figure2-roles-installed.png)
+<img width="873" height="540" alt="image" src="https://github.com/user-attachments/assets/4550a098-f0f3-4b03-8469-70266d620f37" />
 
 Note on DHCP: the Kea server of pfSense already gives IP addresses on 10.19.0.0/24. We did not activate a second DHCP scope on this subnet, because two DHCP servers on the same network disturb each other. We only installed the role, as asked.
 
@@ -267,7 +267,7 @@ Check: `ping 10.19.1.254` answers and `nslookup grp19.lab` returns 10.19.0.10. B
 
 *Figure 3: On the client, the ping to the gateway 10.19.1.254 works and `nslookup grp19.lab` gives 10.19.0.10.*
 
-![Figure 3](figure3-client-ping-nslookup.png)
+<img width="1505" height="583" alt="image" src="https://github.com/user-attachments/assets/22c1252f-b2bf-408b-b18a-2f9b1a932dfd" />
 
 ### 3.12 Joining the client to the domain
 
@@ -279,13 +279,13 @@ Add-Computer -DomainName grp19.lab -NewName "CLI19-01" -Credential GRP19\Adminis
 
 *Figure 4: The message "Welcome to the grp19.lab domain" on the client.*
 
-![Figure 4](figure4-welcome-domain.png)
+<img width="1265" height="570" alt="image" src="https://github.com/user-attachments/assets/1d5c878b-e431-408a-baf2-d614a2662a3a" />
 
 `Add-Computer` joins the domain and puts the computer in the default container `Computers` of AD. We can see it in ADUC just after the join:
 
 *Figure 5: ADUC on the DC. The computer CLI19-01 is in the default container `Computers`.*
 
-![Figure 5](figure5-computer-in-aduc.png)
+<img width="510" height="357" alt="image" src="https://github.com/user-attachments/assets/ffcb6631-d76d-4ec6-a3e7-98a2b14dfe4d" />
 
 Then, on the server, we moved the computer to our OU `Computers` (ADUC, right click > Move, or PowerShell):
 
@@ -322,7 +322,7 @@ Here is the password GPO in the editor:
 
 *Figure 6: Editor of `GPO-Password-Policy`. "Password must meet complexity requirements" is Enabled.*
 
-![Figure 6](figure6-gpo-password.png)
+<img width="1252" height="578" alt="image" src="https://github.com/user-attachments/assets/13d066bf-e4ec-4da3-a822-7272f45ad19b" />
 
 To apply and check the policies, on the client:
 
@@ -404,7 +404,7 @@ bridge vlan show dev fwpr101p0
 
 *Figure 7: `bridge vlan show` gives VLAN 190 for the pfSense port.*
 
-![Figure 7](figure7-bridge-vlan.png)
+<img width="1222" height="232" alt="image" src="https://github.com/user-attachments/assets/f670b78f-2091-4455-a8d6-22618cae0c40" />
 
 So the bridge and the VLAN were correct and the problem was only the gateway.
 
