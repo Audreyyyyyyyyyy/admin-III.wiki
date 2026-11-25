@@ -170,7 +170,7 @@ Check: `ping 10.19.0.254` and `ping 8.8.8.8` answer. Both pings work on our DC:
 
 *Figure 1: Ping from DC19-01 to the gateway 10.19.0.254 and to 8.8.8.8. Both answer with 0% loss.*
 
-<img width="1523" height="616" alt="image" src="https://github.com/user-attachments/assets/1db6c20d-4e9d-4f8e-bd79-66148d357474" />
+<img src="https://github.com/user-attachments/assets/1db6c20d-4e9d-4f8e-bd79-66148d357474" alt="Figure 1" width="600">
 
 Possible problem: if the ping does not answer, we check the gateway first. See section 5, problem 5.
 
