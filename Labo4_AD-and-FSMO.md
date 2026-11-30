@@ -206,7 +206,7 @@ net use * /delete
 
 **Expected result:** the change works on DC2. When DC1 starts again, it receives the change: the date is the same on both DCs.
 
-**Observed result:** *[To fill in]*
+**Observed result:** 
 
 **Explanation:** a password change is normally sent to the PDC Emulator first. A DC that rejects a password also checks with the PDC Emulator. Without this role, a DC that is not up to date may refuse the new password.
 
